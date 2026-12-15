@@ -252,16 +252,30 @@ See [CHANGELOG.md](CHANGELOG.md) for the custom changes.
 
 ### AI-assisted development
 
-**Built with assistance from GPT-6.2 Astra High**
-
-The Windows modifications in Margin Refresh were developed
-through human-AI collaboration, with AI assistance in
-software architecture, implementation, animation design,
-performance profiling, debugging and documentation.
-
-Development direction, design decisions, real-device testing
-and release validation were carried out by
-[ginebrine-oss](https://github.com/ginebrine-oss).
+<table>
+  <tr>
+    <td width="100" align="center" valign="middle">
+      <a href="https://openai.com/">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="docs/images/openai-white.svg">
+          <source media="(prefers-color-scheme: light)" srcset="docs/images/openai-black.svg">
+          <img src="docs/images/openai-black.svg" alt="OpenAI Blossom" width="56">
+        </picture>
+      </a>
+    </td>
+    <td valign="middle">
+      <strong>GPT-6.2 Astra</strong>
+      <br>
+      <sub>OpenAI &middot; High reasoning effort</sub>
+      <br><br>
+      Developed through human&ndash;AI collaboration, with AI assistance in software architecture, implementation, animation design, performance optimization, debugging and documentation.
+      <br><br>
+      Human-directed development, real-device testing and release validation by <a href="https://github.com/ginebrine-oss">ginebrine-oss</a>.
+      <br><br>
+      <sub>Independent open-source project. Not affiliated with or endorsed by OpenAI. The OpenAI logo is a trademark of OpenAI.</sub>
+    </td>
+  </tr>
+</table>
 
 ## License
 
