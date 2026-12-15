@@ -1,4 +1,4 @@
-# Contributing to Margin Custom
+# Contributing to Margin Refresh
 
 This fork focuses on Windows HUD rendering, animation
 and audio responsiveness.
@@ -8,7 +8,7 @@ and audio responsiveness.
 Please include:
 
 - Windows version and laptop model.
-- Margin Custom release version.
+- Margin Refresh release version.
 - Steps to reproduce the issue.
 - Expected and actual behavior.
 - Relevant log excerpts, with personal information removed.

@@ -2,13 +2,13 @@
 
 Custom changes to Margin, based on upstream v0.8.1.
 
-## v0.8.1-custom.1
+## v0.8.1-refresh.1
 
 ### Added
 
 - Unified minimalist volume and brightness HUD.
 - Spring-based animation inspired by Material 3.
-- High-resolution frame scheduling targeting 120 FPS.
+- High-resolution frame scheduling targeting 120 Hz.
 - Double-buffered level indicator rendering.
 - Native Windows Core Audio volume control.
 - Dedicated asynchronous audio worker.

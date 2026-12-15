@@ -2,7 +2,7 @@
   <img src="docs/images/logo.png" alt="Margin logo" width="104">
 </p>
 
-<h1 align="center">Margin Custom</h1>
+<h1 align="center">Margin Refresh</h1>
 
 <p align="center">
   <strong>Minimal interface. Fluid motion. Native performance.</strong>
@@ -31,7 +31,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/hud-closeup.gif" alt="Animated close-up of the Margin Custom HUD" width="720">
+  <img src="docs/images/hud-closeup.gif" alt="Animated close-up of the Margin Refresh HUD" width="720">
 </p>
 
 <p align="center">
@@ -41,7 +41,7 @@
 ---
 
 <p align="center">
-  <strong>120 FPS</strong> HUD updates
+  <strong>120 Hz</strong> HUD updates
   &nbsp;·&nbsp;
   <strong>629.5 KiB</strong> executable
   &nbsp;·&nbsp;
@@ -54,12 +54,12 @@ Margin turns the edges and corners of a laptop touchpad into
 configurable controls for volume, brightness, scrolling,
 media seeking, application switching and custom shortcuts.
 
-Margin Custom focuses on the Windows visual experience:
+Margin Refresh focuses on the Windows visual experience:
 a smaller, cleaner HUD, fluid motion and responsive audio
 control, while retaining the original gesture engine.
 
 <p align="center">
-  <img src="docs/images/hud-full.gif" alt="Margin Custom HUD in everyday Windows desktop use" width="760">
+  <img src="docs/images/hud-full.gif" alt="Margin Refresh HUD in everyday Windows desktop use" width="760">
 </p>
 
 <p align="center">
@@ -73,7 +73,7 @@ control, while retaining the original gesture engine.
 | **Minimalist HUD** | A compact, rounded indicator without labels, icons or percentages. |
 | **Unified appearance** | Volume and brightness use the same on-screen indicator. |
 | **Spring animation** | Material 3-inspired spatial motion with velocity-preserving retargeting. |
-| **120 FPS updates** | High-resolution frame scheduling with missed-frame handling. |
+| **120 Hz updates** | High-resolution frame scheduling with missed-frame handling. |
 | **Asynchronous Core Audio** | Volume and mute operations execute outside the GUI thread. |
 | **Native mute behavior** | Reaching zero volume enables mute; increasing volume restores sound. |
 | **Lightweight architecture** | Native Rust and Win32, with no new third-party dependencies. |
@@ -102,7 +102,7 @@ control, while retaining the original gesture engine.
 | HUD size | 280 x 28 logical px |
 | Progress track | 240 x 6 logical px |
 | Window opacity | Approximately 94% |
-| Target update rate | 120 FPS |
+| Target update rate | 120 Hz |
 | Spring stiffness | 800 |
 | Spring damping ratio | 0.6 |
 | Rendering | Double-buffered Win32 GDI |
@@ -161,7 +161,7 @@ Administrator privileges are not required for normal use.
 
 ### Existing Margin installations
 
-Margin Custom uses the same settings file as upstream:
+Margin Refresh uses the same settings file as upstream:
 
 ```text
 %APPDATA%\Margin\settings.json
@@ -176,7 +176,7 @@ For installation details and gesture configuration, see
 the [original Margin documentation](https://github.com/arxhr007/margin/blob/5a2ba2331ad4317f24f0ba8d22cce8825b91fe38/README.md).
 
 Use this fork's release page rather than upstream
-installation commands when installing Margin Custom.
+installation commands when installing Margin Refresh.
 
 ## Build from source
 
@@ -234,7 +234,7 @@ The original project remains available at
 
 ## Credits
 
-Margin Custom is based on Margin v0.8.1 by
+Margin Refresh is based on Margin v0.8.1 by
 [arxhr007](https://github.com/arxhr007) and the
 Margin contributors.
 

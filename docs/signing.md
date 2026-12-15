@@ -1,6 +1,6 @@
 # Code signing
 
-Margin Custom currently distributes unsigned Windows
+Margin Refresh currently distributes unsigned Windows
 executables.
 
 The upstream Margin project has its own SignPath
@@ -13,7 +13,7 @@ Compare the downloaded archive against the SHA-256
 checksum published alongside it.
 
 ```powershell
-Get-FileHash .\margin-custom-windows-x64.zip -Algorithm SHA256
+Get-FileHash .\margin-refresh-windows-x64.zip -Algorithm SHA256
 ```
 
 To inspect the executable signature:
