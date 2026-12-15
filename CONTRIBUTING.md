@@ -19,8 +19,8 @@ unrelated personal information.
 ## Development
 
 ```powershell
-git clone https://github.com/ginebrine-oss/margin.git
-cd margin
+git clone https://github.com/ginebrine-oss/margin_refresh.git
+cd margin_refresh
 cargo test --locked
 cargo build --release --locked
 ```

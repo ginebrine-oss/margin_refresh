@@ -18,13 +18,13 @@
   <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-0078D4?style=flat-square">
   <img alt="Built with Rust" src="https://img.shields.io/badge/Rust-native-dea584?style=flat-square">
   <img alt="MIT License" src="https://img.shields.io/badge/license-MIT-777777?style=flat-square">
-  <a href="https://github.com/ginebrine-oss/margin/actions/workflows/build.yml">
-    <img alt="Build and test" src="https://github.com/ginebrine-oss/margin/actions/workflows/build.yml/badge.svg">
+  <a href="https://github.com/ginebrine-oss/margin_refresh/actions/workflows/build.yml">
+    <img alt="Build and test" src="https://github.com/ginebrine-oss/margin_refresh/actions/workflows/build.yml/badge.svg">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ginebrine-oss/margin/releases"><strong>Download</strong></a>
+  <a href="https://github.com/ginebrine-oss/margin_refresh/releases"><strong>Download</strong></a>
   &nbsp;·&nbsp;
   <a href="#features">Features</a>
   &nbsp;·&nbsp;
@@ -147,7 +147,7 @@ verified for this fork.
 ### Manual installation
 
 1. Download the Windows x64 ZIP archive from
-   [Releases](https://github.com/ginebrine-oss/margin/releases).
+   [Releases](https://github.com/ginebrine-oss/margin_refresh/releases).
 2. Compare its SHA-256 checksum with the published checksum.
 3. Extract the archive to a permanent folder.
 4. Close any existing Margin instance.
@@ -190,8 +190,8 @@ Install:
   and Windows SDK.
 
 ```powershell
-git clone https://github.com/ginebrine-oss/margin.git
-cd margin
+git clone https://github.com/ginebrine-oss/margin_refresh.git
+cd margin_refresh
 
 cargo build --release --locked
 cargo test --locked
