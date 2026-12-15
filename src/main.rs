@@ -17,6 +17,8 @@ mod app;
 #[cfg(windows)]
 mod brightness;
 #[cfg(windows)]
+mod volume;
+#[cfg(windows)]
 mod hook;
 #[cfg(windows)]
 mod hud;

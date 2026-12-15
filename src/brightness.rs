@@ -44,18 +44,24 @@ impl Brightness {
     }
 
     /// Moves brightness by `delta` percent and returns the new target (or -1 if unknown/unavailable).
+    #[cfg(test)]
     pub fn nudge(&self, delta: i32) -> i32 {
+        self.nudge_with_previous(delta).1
+    }
+
+    pub fn nudge_with_previous(&self, delta: i32) -> (i32, i32) {
         let (lock, cv) = &*self.shared;
         let mut s = lock.lock().unwrap_or_else(|e| e.into_inner());
         if s.current < 0 {
-            return -1;
+            return (-1, -1);
         }
+        let previous = s.current;
         s.current = (s.current + delta).clamp(0, 100);
         s.pending = s.current;
         let value = s.current;
         drop(s);
         cv.notify_one();
-        value
+        (previous, value)
     }
 }
 

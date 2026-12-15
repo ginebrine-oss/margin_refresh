@@ -291,29 +291,172 @@ fn flush() {
     }
 }
 
+#[derive(Default)]
+struct AudioUi {
+    worker: Option<crate::volume::Worker>,
+    epoch: u64,
+    active: bool,
+    ended: Option<u32>,
+    closed: bool,
+}
+
+thread_local! {
+    static AUDIO_UI: RefCell<AudioUi> =
+        RefCell::new(AudioUi::default());
+}
+
+fn audio_invalidate_hud() {
+    AUDIO_UI.with(|slot| {
+        let mut ui = slot.borrow_mut();
+        ui.epoch = ui.epoch.wrapping_add(1);
+        ui.active = false;
+        ui.ended = None;
+    });
+}
+
+fn audio_close() {
+    AUDIO_UI.with(|slot| {
+        let mut ui = slot.borrow_mut();
+        ui.closed = true;
+        ui.active = false;
+        ui.worker.take();
+    });
+}
+
+fn audio_request(up: bool, times: u32) {
+    let result = AUDIO_UI.with(|slot| {
+        let mut ui = slot.borrow_mut();
+
+        if ui.closed {
+            return Ok::<(), String>(());
+        }
+
+        if !ui.active || ui.ended.is_some() {
+            ui.epoch = ui.epoch.wrapping_add(1);
+            ui.active = true;
+            ui.ended = None;
+        }
+
+        if ui.worker.is_none() {
+            ui.worker = Some(
+                crate::volume::Worker::new(main_hwnd())
+                    .map_err(|e| e.to_string())?
+            );
+        }
+
+        let submitted = ui.worker.as_ref()
+            .is_some_and(|worker| {
+                worker.submit(ui.epoch, up, times)
+            });
+
+        if submitted {
+            Ok(())
+        } else {
+            ui.worker.take();
+            Err("Audio worker disconnected".into())
+        }
+    });
+
+    if let Err(e) = result {
+        crate::log::error(format!("volume: {e}"));
+        hud::show_text("Volume not available");
+        hud::hide_after(700);
+    }
+}
+
+fn audio_receive() {
+    let replies = AUDIO_UI.with(|slot| {
+        slot.borrow().worker.as_ref()
+            .map(|worker| worker.drain())
+            .unwrap_or_default()
+    });
+
+    for reply in replies {
+        let state = AUDIO_UI.with(|slot| {
+            let ui = slot.borrow();
+
+            if ui.active &&
+                !ui.closed &&
+                ui.epoch == reply.epoch
+            {
+                Some(ui.ended)
+            } else {
+                None
+            }
+        });
+
+        // Ignore obsolete HUD replies, especially after
+        // the user switches from volume to brightness.
+        let Some(ended) = state else {
+            continue;
+        };
+
+        match reply.outcome {
+            Ok((previous, actual)) => {
+                hud::show_volume(previous, actual);
+
+                if let Some(ms) = ended {
+                    hud::hide_after(ms);
+                }
+            }
+
+            Err(e) => {
+                crate::log::error(format!("volume: {e}"));
+                hud::show_text("Volume not available");
+                hud::hide_after(700);
+            }
+        }
+    }
+}
+
+fn audio_hide_after(ms: u32) {
+    AUDIO_UI.with(|slot| {
+        let mut ui = slot.borrow_mut();
+
+        if ui.active {
+            ui.ended = Some(ms);
+        }
+    });
+
+    hud::hide_after(ms);
+}
+
 fn run_effect(effect: Effect) {
     match effect {
+        Effect::Tap { vk, times }
+            if vk == keys::VOLUME_UP || vk == keys::VOLUME_DOWN =>
+        {
+            audio_request(vk == keys::VOLUME_UP, times);
+        }
         Effect::Tap { vk, times } => keys::tap(vk, times),
         Effect::Combo { vk, mods, times } => keys::combo(vk, &mods, times),
         Effect::CtrlWheel(n) => keys::ctrl_wheel(n),
         Effect::Wheel { units, horizontal } => keys::wheel(units, horizontal),
         Effect::Hold { vk, up } => keys::hold(vk, up),
         Effect::BrightnessRefresh => BRIGHTNESS.with(|b| {
+            audio_invalidate_hud();
             if let Some(b) = b.borrow().as_ref() {
                 b.refresh();
             }
         }),
         Effect::BrightnessNudge(delta) => {
-            let value = BRIGHTNESS.with(|b| b.borrow().as_ref().map_or(-1, |b| b.nudge(delta)));
+            audio_invalidate_hud();
+            let (previous, value) = BRIGHTNESS.with(|b| b.borrow().as_ref().map_or((-1, -1), |b| b.nudge_with_previous(delta)));
             if value >= 0 {
-                hud::show_level(&format!("Brightness  {value}%"), value);
+                hud::show_level(previous, value);
             } else {
                 hud::show_text("Brightness not available");
             }
         }
-        Effect::HudText(text) => hud::show_text(&text),
-        Effect::HideHud(ms) => hud::hide_after(ms),
-        Effect::RunClick(spec) => actions::run(&spec),
+        Effect::HudText(text) => {
+            audio_invalidate_hud();
+            hud::show_text(&text);
+        }
+        Effect::HideHud(ms) => audio_hide_after(ms),
+        Effect::RunClick(spec) => {
+            audio_invalidate_hud();
+            actions::run(&spec);
+        }
         Effect::StartClickTimer => unsafe {
             SetTimer(main_hwnd(), TIMER_CLICK, MULTI_CLICK_MS, None);
         },
@@ -388,7 +531,7 @@ pub fn run(first_run: bool) -> i32 {
         if demo == "--hud-demo-seek" {
             hud::show_text("\u{23E9}  +10s");
         } else {
-            hud::show_level("Brightness  70%", 70);
+            hud::show_level(20, 70);
         }
         hud::hide_after(8000);
     }
@@ -421,6 +564,7 @@ pub fn run(first_run: bool) -> i32 {
 }
 
 fn shutdown(hwnd: HWND) {
+    audio_close();
     unsafe {
         let _ = KillTimer(hwnd, TIMER_SAVE);
         let _ = KillTimer(hwnd, TIMER_WATCH);
@@ -477,6 +621,7 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: u32, wparam: WPARAM, lparam:
             with(|s| s.touchpad.device_changed(lparam.0 as isize, &mut s.tracker));
         }
         WM_APP_FLUSH => flush(),
+        crate::volume::WM_AUDIO_RESULT => audio_receive(),
         WM_APP_SHOW_SETTINGS => ui::settings_window::show(),
         WM_TIMER => match wparam.0 {
             TIMER_CLICK => {

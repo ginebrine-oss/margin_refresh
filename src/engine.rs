@@ -510,7 +510,9 @@ impl Engine {
         if matches!(run.action, SlideAction::Tabs | SlideAction::Custom) {
             self.release_held_keys();
         }
-        if matches!(run.action, SlideAction::Brightness | SlideAction::Seek) {
+        if matches!(run.action, SlideAction::Brightness | SlideAction::Seek)
+            || (cfg!(windows) && run.action == SlideAction::Volume)
+        {
             self.effects.push(Effect::HideHud(700));
         }
     }
@@ -758,6 +760,28 @@ mod tests {
         assert_eq!(r.fx(), vec![Effect::Tap { vk: keys::VOLUME_UP, times: 4 }]); // 2 steps x 2 key presses
         r.frame(&[(1, 0.01, 0.55)]); // back down to about 0 steps
         assert_eq!(r.fx(), vec![Effect::Tap { vk: keys::VOLUME_DOWN, times: 4 }]);
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn volume_hud_hides_after_lift() {
+        let mut r = Rig::new();
+
+        r.frame(&[(1, 0.01, 0.50)]);
+        r.frame(&[(1, 0.01, 0.54)]);
+        r.frame(&[(1, 0.01, 0.63)]);
+
+        assert_eq!(
+            r.fx(),
+            vec![Effect::Tap {
+                vk: keys::VOLUME_UP,
+                times: 4,
+            }]
+        );
+
+        r.lift();
+
+        assert_eq!(r.fx(), vec![Effect::HideHud(700)]);
     }
 
     #[test]
