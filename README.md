@@ -30,6 +30,14 @@
   <a href="#build-from-source">Build from source</a>
 </p>
 
+<p align="center">
+  <img src="docs/images/hud-closeup.gif" alt="Animated close-up of the Margin Custom HUD" width="720">
+</p>
+
+<p align="center">
+  <sub>Minimalist HUD. Fluid spring motion.</sub>
+</p>
+
 ---
 
 <p align="center">
@@ -49,6 +57,14 @@ media seeking, application switching and custom shortcuts.
 Margin Custom focuses on the Windows visual experience:
 a smaller, cleaner HUD, fluid motion and responsive audio
 control, while retaining the original gesture engine.
+
+<p align="center">
+  <img src="docs/images/hud-full.gif" alt="Margin Custom HUD in everyday Windows desktop use" width="760">
+</p>
+
+<p align="center">
+  <sub>The HUD in its real desktop context.</sub>
+</p>
 
 ## Features
 
