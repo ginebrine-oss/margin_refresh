@@ -247,6 +247,19 @@ Custom Windows modifications are maintained by
 
 See [CHANGELOG.md](CHANGELOG.md) for the custom changes.
 
+### AI-assisted development
+
+**Built with assistance from GPT-6.2 Astra High**
+
+The Windows modifications in Margin Refresh were developed
+through human-AI collaboration, with AI assistance in
+software architecture, implementation, animation design,
+performance profiling, debugging and documentation.
+
+Development direction, design decisions, real-device testing
+and release validation were carried out by
+[ginebrine-oss](https://github.com/ginebrine-oss).
+
 ## License
 
 MIT License. See [LICENSE](LICENSE).
